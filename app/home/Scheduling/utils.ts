@@ -37,10 +37,11 @@ export const findOverlappingSlots = (
 export const convertAvailabilityToEvents = (
   availability: TimeSlot[],
   title: string,
-  type: "interviewer" | "candidate" | "overlap"
+  type: "interviewer" | "candidate" | "overlap",
+  uniqueId?: string
 ) => {
   return availability.map((slot, index) => ({
-    id: `${type}-${index}`,
+    id: uniqueId ? `${type}-${uniqueId}-${index}` : `${type}-${index}`,
     title,
     start: new Date(slot.start),
     end: new Date(slot.end),
@@ -55,7 +56,8 @@ export const generateCalendarEvents = (selectedCandidate: any, data: any) => {
     convertAvailabilityToEvents(
       interviewer.availability,
       `Interviewer: ${interviewer.name}`,
-      "interviewer"
+      "interviewer",
+      interviewer.id.toString()
     )
   );
 
@@ -63,7 +65,8 @@ export const generateCalendarEvents = (selectedCandidate: any, data: any) => {
     ? convertAvailabilityToEvents(
         selectedCandidate.availability,
         `Candidate: ${selectedCandidate.name}`,
-        "candidate"
+        "candidate",
+        selectedCandidate.id.toString()
       )
     : [];
 
@@ -72,7 +75,7 @@ export const generateCalendarEvents = (selectedCandidate: any, data: any) => {
         selectedCandidate.availability,
         data.interviewer.flatMap((i: any) => i.availability)
       ).map((slot, index) => ({
-        id: `overlap-${index}`,
+        id: `overlap-${selectedCandidate.id}-${index}`,
         title: `Available: ${selectedCandidate.name} + Interviewers`,
         start: new Date(slot.start),
         end: new Date(slot.end),
