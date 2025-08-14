@@ -2,7 +2,7 @@
 
 import { View, Views } from "react-big-calendar";
 import { useEffect, useState } from "react";
-import { Candidate, Interviewer } from "../../types";
+
 import { generateCalendarEvents } from "./utils";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
@@ -25,8 +25,9 @@ export default function Scheduling() {
   const dispatch = useAppDispatch();
   const { currentSelectedCandidate, currentSelectedInterviewer } =
     useAppSelector((state) => state.scheduling);
-  const { candidates, interviewers, isLoaded, scheduledInterviews } =
-    useAppSelector((state) => state.db);
+  const { candidates, interviewers, isLoaded } = useAppSelector(
+    (state) => state.db
+  );
 
   // Local state for view
   const [currentView, setCurrentView] = useState<View>(Views.WEEK);
@@ -148,9 +149,7 @@ export default function Scheduling() {
           />
         )}
 
-        {currentSelectedCandidate && (
-          <ScheduledInterview candidate={currentSelectedCandidate} />
-        )}
+        {currentSelectedCandidate && <ScheduledInterview />}
       </div>
     </div>
   );

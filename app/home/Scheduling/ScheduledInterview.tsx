@@ -1,11 +1,6 @@
 import { useAppSelector } from "@/app/store/hooks";
-import { Candidate } from "../../types";
 
-interface ScheduledInterviewProps {
-  candidate: Candidate;
-}
-
-const ScheduledInterview = ({ candidate }: ScheduledInterviewProps) => {
+const ScheduledInterview = () => {
   const { scheduledInterviews, loading, error } = useAppSelector(
     (state) => state.scheduling
   );

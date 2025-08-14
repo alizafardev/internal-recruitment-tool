@@ -1,4 +1,4 @@
-import { TimeSlot } from "../../types";
+import { TimeSlot, Candidate, Interviewer } from "../../types";
 
 // Find overlapping time slots between candidate and interviewers
 export const findOverlappingSlots = (
@@ -51,8 +51,11 @@ export const convertAvailabilityToEvents = (
 };
 
 // Generate all calendar events
-export const generateCalendarEvents = (selectedCandidate: any, data: any) => {
-  const interviewerEvents = data.interviewer.flatMap((interviewer: any) =>
+export const generateCalendarEvents = (
+  selectedCandidate: Candidate | null,
+  data: { candidates: Candidate[]; interviewer: Interviewer[] }
+) => {
+  const interviewerEvents = data.interviewer.flatMap((interviewer: Interviewer) =>
     convertAvailabilityToEvents(
       interviewer.availability,
       `Interviewer: ${interviewer.name}`,
@@ -73,7 +76,7 @@ export const generateCalendarEvents = (selectedCandidate: any, data: any) => {
   const overlappingEvents = selectedCandidate
     ? findOverlappingSlots(
         selectedCandidate.availability,
-        data.interviewer.flatMap((i: any) => i.availability)
+        data.interviewer.flatMap((i: Interviewer) => i.availability)
       ).map((slot, index) => ({
         id: `overlap-${selectedCandidate.id}-${index}`,
         title: `Available: ${selectedCandidate.name} + Interviewers`,
