@@ -65,6 +65,60 @@ const CandidateInfo = ({
         </p>
       )}
 
+      {currentSelectedInterviewer && (
+        <div
+          style={{
+            marginBottom: "20px",
+            padding: "15px",
+            backgroundColor: "#ffffff",
+            borderRadius: "8px",
+            border: "1px solid #e9ecef",
+          }}
+        >
+          <h4
+            style={{ color: "#333", marginBottom: "15px", textAlign: "center" }}
+          >
+            📋 Interview Details
+          </h4>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "10px",
+              marginBottom: "15px",
+            }}
+          >
+            <div>
+              <strong style={{ color: "#555" }}>Candidate:</strong>
+              <p style={{ margin: "5px 0", color: "#666" }}>{candidate.name}</p>
+            </div>
+            <div>
+              <strong style={{ color: "#555" }}>Interviewer:</strong>
+              <p style={{ margin: "5px 0", color: "#666" }}>
+                {currentSelectedInterviewer.name}
+              </p>
+            </div>
+            <div>
+              <strong style={{ color: "#555" }}>Date:</strong>
+              <p style={{ margin: "5px 0", color: "#666" }}>
+                {new Date().toLocaleDateString("en-US", {
+                  weekday: "long",
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </p>
+            </div>
+            <div>
+              <strong style={{ color: "#555" }}>Time:</strong>
+              <p style={{ margin: "5px 0", color: "#666" }}>
+                09:00 - 09:30 (30 min)
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <button
         onClick={onConfirmInterview}
         disabled={!currentSelectedInterviewer}
