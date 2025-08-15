@@ -1,60 +1,58 @@
-const CalendarLegend = () => (
-  <div
-    style={{
-      display: "flex",
-      gap: "20px",
-      marginBottom: "20px",
-      padding: "15px",
-      backgroundColor: "#f8f9fa",
-      borderRadius: "8px",
-      border: "1px solid #dee2e6",
-    }}
-  >
-    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-      <div
-        style={{
-          width: "20px",
-          height: "20px",
-          backgroundColor: "#3174ad",
-          borderRadius: "4px",
-        }}
-      ></div>
-      <span>Interviewer Availability</span>
+import { useTheme } from "../../contexts/ThemeContext";
+
+const CalendarLegend = () => {
+  const { isDarkMode } = useTheme();
+
+  return (
+    <div
+      className={`flex gap-5 mb-5 p-4 rounded-lg border ${
+        isDarkMode
+          ? "bg-gray-800 border-gray-700"
+          : "bg-gray-50 border-gray-200"
+      }`}
+    >
+      <div className="flex items-center gap-2">
+        <div className="w-5 h-5 bg-blue-600 rounded"></div>
+        <span
+          className={`text-sm font-medium ${
+            isDarkMode ? "text-gray-300" : "text-gray-700"
+          }`}
+        >
+          Interviewer Availability
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="w-5 h-5 bg-green-600 rounded"></div>
+        <span
+          className={`text-sm font-medium ${
+            isDarkMode ? "text-gray-300" : "text-gray-700"
+          }`}
+        >
+          Candidate Availability
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="w-5 h-5 bg-red-600 rounded"></div>
+        <span
+          className={`text-sm font-medium ${
+            isDarkMode ? "text-gray-300" : "text-gray-700"
+          }`}
+        >
+          Overlapping (Schedulable)
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="w-5 h-5 bg-orange-500 rounded"></div>
+        <span
+          className={`text-sm font-medium ${
+            isDarkMode ? "text-gray-300" : "text-gray-700"
+          }`}
+        >
+          Scheduled Interviews
+        </span>
+      </div>
     </div>
-    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-      <div
-        style={{
-          width: "20px",
-          height: "20px",
-          backgroundColor: "#28a745",
-          borderRadius: "4px",
-        }}
-      ></div>
-      <span>Candidate Availability</span>
-    </div>
-    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-      <div
-        style={{
-          width: "20px",
-          height: "20px",
-          backgroundColor: "#dc3545",
-          borderRadius: "4px",
-        }}
-      ></div>
-      <span>Overlapping (Schedulable)</span>
-    </div>
-    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-      <div
-        style={{
-          width: "20px",
-          height: "20px",
-          backgroundColor: "#fd7e14",
-          borderRadius: "4px",
-        }}
-      ></div>
-      <span>Scheduled Interviews</span>
-    </div>
-  </div>
-);
+  );
+};
 
 export default CalendarLegend;
