@@ -1,5 +1,6 @@
 import { Candidate, Interviewer } from "../../types";
 import { useAppSelector } from "../../store/hooks";
+import { useTheme } from "../../contexts/ThemeContext";
 
 interface CandidateInfoProps {
   candidate: Candidate;
@@ -18,46 +19,45 @@ const CandidateInfo = ({
   onInterviewerChange,
   selectedTimeSlot,
 }: CandidateInfoProps) => {
+  const { isDarkMode } = useTheme();
   const { currentSelectedInterviewer } = useAppSelector(
     (state) => state.scheduling
   );
+
   return (
     <div
-      style={{
-        backgroundColor: "#f8f9fa",
-        padding: "15px",
-        borderRadius: "8px",
-        border: "1px solid #dee2e6",
-        marginBottom: "20px",
-      }}
+      className={`p-4 rounded-lg border mb-5 ${
+        isDarkMode
+          ? "bg-gray-800 border-gray-700"
+          : "bg-gray-50 border-gray-200"
+      }`}
     >
-      <h3 style={{ margin: "0 0 10px 0", color: "#495057" }}>
+      <h3 className={`mb-2 ${isDarkMode ? "text-white" : "text-gray-800"}`}>
         Selected Candidate: {candidate.name}
       </h3>
-      <p style={{ margin: "0 0 15px 0", color: "#6c757d" }}>
+      <p className={`mb-4 ${isDarkMode ? "text-gray-300" : "text-gray-600"}`}>
         Email: {candidate.email}
       </p>
 
       {selectedTimeSlot && (
         <div
-          style={{
-            marginBottom: "15px",
-            padding: "10px",
-            backgroundColor: "#e3f2fd",
-            borderRadius: "4px",
-          }}
+          className={`mb-4 p-3 rounded-md ${
+            isDarkMode
+              ? "bg-blue-900/30 border border-blue-700"
+              : "bg-blue-50 border border-blue-200"
+          }`}
         >
           <p
-            style={{
-              margin: "0 0 10px 0",
-              color: "#1976d2",
-              fontWeight: "bold",
-            }}
+            className={`mb-3 font-semibold ${
+              isDarkMode ? "text-blue-300" : "text-blue-700"
+            }`}
           >
             📅 Selected Time Slot:
           </p>
-          <p style={{ margin: "0 0 5px 0", color: "#424242" }}>
-            <strong>Date:</strong>{" "}
+          <p
+            className={`mb-2 ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}
+          >
+            <span className="font-medium">Date:</span>{" "}
             {selectedTimeSlot.start.toLocaleDateString("en-US", {
               weekday: "long",
               year: "numeric",
@@ -65,8 +65,10 @@ const CandidateInfo = ({
               day: "numeric",
             })}
           </p>
-          <p style={{ margin: "0 0 10px 0", color: "#424242" }}>
-            <strong>Time:</strong>{" "}
+          <p
+            className={`mb-4 ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}
+          >
+            <span className="font-medium">Time:</span>{" "}
             {selectedTimeSlot.start.toLocaleTimeString("en-US", {
               hour: "2-digit",
               minute: "2-digit",
@@ -78,8 +80,12 @@ const CandidateInfo = ({
             })}
           </p>
 
-          <div style={{ marginBottom: "15px" }}>
-            <label style={{ fontWeight: "bold", marginRight: "10px" }}>
+          <div className="mb-4">
+            <label
+              className={`font-semibold mr-3 ${
+                isDarkMode ? "text-gray-300" : "text-gray-700"
+              }`}
+            >
               Select Interviewer:
             </label>
             <select
@@ -88,11 +94,11 @@ const CandidateInfo = ({
                 onInterviewerChange(parseInt(e.target.value))
               }
               value={currentSelectedInterviewer?.id || ""}
-              style={{
-                padding: "8px 12px",
-                borderRadius: "4px",
-                border: "1px solid #ccc",
-              }}
+              className={`px-3 py-2 rounded-md border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
+                isDarkMode
+                  ? "bg-gray-700 border-gray-600 text-gray-200"
+                  : "bg-white border-gray-300 text-gray-700"
+              }`}
             >
               <option value="">Choose an interviewer...</option>
               {selectedTimeSlot.availableInterviewers.map((interviewer) => (
@@ -108,21 +114,15 @@ const CandidateInfo = ({
       <button
         onClick={onConfirmInterview}
         disabled={!selectedTimeSlot || !currentSelectedInterviewer}
-        style={{
-          backgroundColor:
-            selectedTimeSlot && currentSelectedInterviewer
-              ? "#007bff"
-              : "#6c757d",
-          color: "white",
-          border: "none",
-          padding: "10px 20px",
-          borderRadius: "5px",
-          cursor:
-            selectedTimeSlot && currentSelectedInterviewer
-              ? "pointer"
-              : "not-allowed",
-          fontSize: "14px",
-        }}
+        className={`px-5 py-2 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+          selectedTimeSlot && currentSelectedInterviewer
+            ? isDarkMode
+              ? "bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg hover:scale-105"
+              : "bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg hover:scale-105"
+            : isDarkMode
+            ? "bg-gray-600 text-gray-400 cursor-not-allowed"
+            : "bg-gray-400 text-gray-600 cursor-not-allowed"
+        }`}
       >
         Confirm Interview
       </button>

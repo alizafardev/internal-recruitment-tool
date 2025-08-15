@@ -1,7 +1,16 @@
-import { Calendar, momentLocalizer, View } from "react-big-calendar";
+"use client";
+
+import {
+  Calendar,
+  momentLocalizer,
+  View,
+  dateFnsLocalizer,
+} from "react-big-calendar";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { CalendarEvent } from "../../types";
+import { useTheme } from "../../contexts/ThemeContext";
+import { useState } from "react";
 
 const localizer = momentLocalizer(moment);
 
@@ -18,6 +27,9 @@ const InterviewCalendar = ({
   onViewChange,
   onEventSelect,
 }: InterviewCalendarProps) => {
+  const { isDarkMode } = useTheme();
+  const [date, setDate] = useState(new Date());
+
   const eventPropGetter = (event: CalendarEvent) => {
     let style: React.CSSProperties = {};
 
@@ -67,20 +79,23 @@ const InterviewCalendar = ({
     return { style };
   };
 
+  const handleNavigate = (newDate: Date) => {
+    setDate(newDate);
+  };
+
+  const handleToday = () => {
+    setDate(new Date());
+  };
+
   return (
-    <div
-      style={{
-        height: "700px",
-        border: "1px solid #dee2e6",
-        borderRadius: "8px",
-        overflow: "hidden",
-      }}
-    >
+    <div className="h-full w-full overflow-hidden">
       <Calendar
         localizer={localizer}
         events={events}
         defaultView="week"
         view={currentView}
+        date={date}
+        onNavigate={handleNavigate}
         onView={onViewChange}
         views={["week", "day"]}
         step={30}
@@ -89,7 +104,62 @@ const InterviewCalendar = ({
         eventPropGetter={eventPropGetter}
         onSelectEvent={(event) => onEventSelect && onEventSelect(event)}
         onSelectSlot={(slotInfo) => console.log("Selected slot:", slotInfo)}
-        style={{ height: "100%" }}
+        style={{
+          height: "100%",
+          backgroundColor: isDarkMode ? "#1f2937" : "#ffffff",
+          color: isDarkMode ? "#f9fafb" : "#111827",
+        }}
+        className={`${isDarkMode ? "dark" : "light"}`}
+        components={{
+          toolbar: (props) => (
+            <div className={`rbc-toolbar ${isDarkMode ? "dark" : "light"}`}>
+              <div className="rbc-btn-group">
+                <button
+                  type="button"
+                  onClick={() => props.onNavigate("PREV")}
+                  className={`rbc-btn ${isDarkMode ? "dark" : "light"}`}
+                >
+                  Back
+                </button>
+                <button
+                  type="button"
+                  onClick={() => props.onNavigate("TODAY")}
+                  className={`rbc-btn ${isDarkMode ? "dark" : "light"}`}
+                >
+                  Today
+                </button>
+                <button
+                  type="button"
+                  onClick={() => props.onNavigate("NEXT")}
+                  className={`rbc-btn ${isDarkMode ? "dark" : "light"}`}
+                >
+                  Next
+                </button>
+              </div>
+              <div className="rbc-toolbar-label">{props.label}</div>
+              <div className="rbc-btn-group">
+                <button
+                  type="button"
+                  onClick={() => props.onView("week")}
+                  className={`rbc-btn ${
+                    props.view === "week" ? "rbc-active" : ""
+                  } ${isDarkMode ? "dark" : "light"}`}
+                >
+                  Week
+                </button>
+                <button
+                  type="button"
+                  onClick={() => props.onView("day")}
+                  className={`rbc-btn ${
+                    props.view === "day" ? "rbc-active" : ""
+                  } ${isDarkMode ? "dark" : "light"}`}
+                >
+                  Day
+                </button>
+              </div>
+            </div>
+          ),
+        }}
       />
     </div>
   );
