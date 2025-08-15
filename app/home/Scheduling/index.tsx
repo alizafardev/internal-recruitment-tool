@@ -12,6 +12,7 @@ import {
 } from "../../store/slices/schedulingSlice";
 import { loadData } from "../../store/slices/databaseSlice";
 import { useTheme } from "../../contexts/ThemeContext";
+import { toast } from "react-toastify";
 import CalendarLegend from "./CalendarLegend";
 import CandidateSelector from "./CandidateSelector";
 import CandidateInfo from "./CandidateInfo";
@@ -73,7 +74,7 @@ export default function Scheduling() {
 
       // If the selected time is in the past, prevent scheduling
       if (selectedStartTime < now) {
-        alert(
+        toast.error(
           "Cannot schedule interviews for past dates and times. Please select a future time slot."
         );
         return;
@@ -111,11 +112,11 @@ export default function Scheduling() {
       // Clear selected time slot
       setSelectedTimeSlot(null);
 
-      alert(
+      toast.success(
         `Interview scheduled for ${currentSelectedCandidate.name} with ${currentSelectedInterviewer.name}`
       );
     } else {
-      alert("Please select a candidate, interviewer, and a time slot");
+      toast.warning("Please select a candidate, interviewer, and a time slot");
     }
   };
 
@@ -132,7 +133,7 @@ export default function Scheduling() {
       // Check if the selected time slot is in the past
       const now = new Date();
       if (event.start < now) {
-        alert(
+        toast.error(
           "Cannot select past time slots. Please choose a future time slot."
         );
         return;
@@ -145,7 +146,7 @@ export default function Scheduling() {
       });
     } else if (event.eventType === "scheduled") {
       // Prevent selection of scheduled interviews
-      alert("This time slot is already scheduled for an interview.");
+      toast.warning("This time slot is already scheduled for an interview.");
     }
   };
 
