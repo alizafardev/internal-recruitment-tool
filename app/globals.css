@@ -8,8 +8,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +21,283 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+/* React Big Calendar Theme Styles */
+.rbc-calendar {
+  font-family: inherit;
+}
+
+/* Light Theme */
+.rbc-calendar.light {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.rbc-calendar.light .rbc-header {
+  background-color: #f9fafb;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.rbc-calendar.light .rbc-time-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.rbc-calendar.light .rbc-time-content {
+  background-color: #ffffff;
+}
+
+.rbc-calendar.light .rbc-time-view .rbc-time-gutter {
+  background-color: #f9fafb;
+  color: #6b7280;
+}
+
+.rbc-calendar.light .rbc-time-view .rbc-time-slot {
+  border-top: 1px solid #f3f4f6;
+}
+
+.rbc-calendar.light .rbc-day-slot .rbc-time-slot {
+  border-top: 1px solid #f3f4f6;
+}
+
+.rbc-calendar.light .rbc-today {
+  background-color: #eff6ff;
+}
+
+.rbc-calendar.light .rbc-off-range-bg {
+  background-color: #f9fafb;
+}
+
+.rbc-calendar.light .rbc-off-range {
+  color: #9ca3af;
+}
+
+/* Dark Theme */
+.rbc-calendar.dark {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+.rbc-calendar.dark .rbc-header {
+  background-color: #374151;
+  color: #f9fafb;
+  border-bottom: 1px solid #4b5563;
+}
+
+.rbc-calendar.dark .rbc-time-header {
+  background-color: #1f2937;
+  border-bottom: 1px solid #4b5563;
+}
+
+.rbc-calendar.dark .rbc-time-content {
+  background-color: #1f2937;
+}
+
+.rbc-calendar.dark .rbc-time-view .rbc-time-gutter {
+  background-color: #374151;
+  color: #e5e7eb;
+}
+
+.rbc-calendar.dark .rbc-time-view .rbc-time-slot {
+  border-top: 1px solid #4b5563;
+}
+
+.rbc-calendar.dark .rbc-day-slot .rbc-time-slot {
+  border-top: 1px solid #4b5563;
+}
+
+.rbc-calendar.dark .rbc-today {
+  background-color: #374151;
+  color: #f9fafb;
+}
+
+.rbc-calendar.dark .rbc-off-range-bg {
+  background-color: #374151;
+}
+
+.rbc-calendar.dark .rbc-off-range {
+  color: #9ca3af;
+}
+
+.rbc-calendar.dark .rbc-month-view .rbc-date-cell {
+  color: #f9fafb;
+}
+
+.rbc-calendar.dark .rbc-month-view .rbc-off-range .rbc-date-cell {
+  color: #6b7280;
+}
+
+.rbc-calendar.dark .rbc-time-view .rbc-label {
+  color: #e5e7eb;
+}
+
+.rbc-calendar.dark .rbc-time-view .rbc-time-header-content {
+  color: #f9fafb;
+}
+
+.rbc-calendar.dark .rbc-toolbar button {
+  color: #f9fafb;
+  background-color: #374151;
+  border-color: #4b5563;
+}
+
+.rbc-calendar.dark .rbc-toolbar button:hover {
+  background-color: #4b5563;
+  border-color: #6b7280;
+}
+
+.rbc-calendar.dark .rbc-toolbar button.rbc-active {
+  background-color: #6b7280;
+  border-color: #9ca3af;
+  color: #f9fafb;
+}
+
+/* Common styles for both themes */
+.rbc-calendar .rbc-event {
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.rbc-calendar .rbc-toolbar {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.rbc-calendar .rbc-toolbar .rbc-toolbar-label {
+  font-size: 1.25rem;
+  font-weight: 600;
+  flex-grow: 1;
+  text-align: center;
+}
+
+.rbc-calendar .rbc-btn-group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.rbc-calendar .rbc-btn {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+}
+
+.rbc-calendar .rbc-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.rbc-calendar .rbc-btn:active {
+  transform: translateY(0);
+}
+
+.rbc-calendar .rbc-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Light Theme Toolbar */
+.rbc-calendar.light .rbc-toolbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem 0;
+}
+
+.rbc-calendar.light .rbc-toolbar-label {
+  color: #111827;
+}
+
+.rbc-calendar.light .rbc-btn {
+  background-color: #ffffff;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.rbc-calendar.light .rbc-btn:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+  color: #111827;
+}
+
+.rbc-calendar.light .rbc-btn.rbc-active {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.rbc-calendar.light .rbc-btn.rbc-active:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Dark Theme Toolbar */
+.rbc-calendar.dark .rbc-toolbar {
+  background-color: #1f2937;
+  border-bottom: 1px solid #4b5563;
+  padding: 1rem 0;
+}
+
+.rbc-calendar.dark .rbc-toolbar-label {
+  color: #f9fafb;
+}
+
+.rbc-calendar.dark .rbc-btn {
+  background-color: #374151;
+  border-color: #6b7280;
+  color: #d1d5db;
+}
+
+.rbc-calendar.dark .rbc-btn:hover {
+  background-color: #4b5563;
+  border-color: #9ca3af;
+  color: #f9fafb;
+}
+
+.rbc-calendar.dark .rbc-btn.rbc-active {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.rbc-calendar.dark .rbc-btn.rbc-active:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Responsive toolbar */
+@media (max-width: 768px) {
+  .rbc-calendar .rbc-toolbar {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .rbc-calendar .rbc-toolbar .rbc-toolbar-label {
+    order: -1;
+    margin-bottom: 0.5rem;
+  }
+
+  .rbc-calendar .rbc-btn-group {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .rbc-calendar .rbc-btn {
+    flex: 1;
+    min-width: auto;
+  }
 }

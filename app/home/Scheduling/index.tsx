@@ -11,6 +11,7 @@ import {
   addScheduledInterview,
 } from "../../store/slices/schedulingSlice";
 import { loadData } from "../../store/slices/databaseSlice";
+import { useTheme } from "../../contexts/ThemeContext";
 import CalendarLegend from "./CalendarLegend";
 import CandidateSelector from "./CandidateSelector";
 import CandidateInfo from "./CandidateInfo";
@@ -19,6 +20,7 @@ import ScheduledInterview from "./ScheduledInterview";
 
 export default function Scheduling() {
   const dispatch = useAppDispatch();
+  const { isDarkMode } = useTheme();
   const {
     currentSelectedCandidate,
     currentSelectedInterviewer,
@@ -136,51 +138,74 @@ export default function Scheduling() {
   );
 
   if (!isLoaded) {
-    return <div>Loading data...</div>;
+    return (
+      <div
+        className={`flex items-center justify-center h-64 ${
+          isDarkMode ? "text-white" : "text-gray-600"
+        }`}
+      >
+        <div className="text-lg">Loading data...</div>
+      </div>
+    );
   }
 
   return (
-    <div
-      style={{
-        padding: "20px",
-        display: "flex",
-        flexDirection: "row",
-        gap: "20px",
-      }}
-    >
-      <InterviewCalendar
-        events={allEvents}
-        currentView={currentView}
-        onViewChange={handleViewChange}
-        onEventSelect={handleEventSelect}
-      />
-
-      <div style={{ marginBottom: "30px" }}>
-        <h1 style={{ color: "#333", marginBottom: "20px" }}>
-          Interview Scheduling
-        </h1>
-
-        <CalendarLegend />
-
-        <CandidateSelector
-          onCandidateChange={handleCandidateChange}
-          onViewChange={handleViewChange}
-          currentView={currentView}
-          candidates={candidates}
-          selectedCandidateId={currentSelectedCandidate?.id || null}
-          scheduledInterviews={scheduledInterviews}
-        />
-
-        {currentSelectedCandidate && (
-          <CandidateInfo
-            candidate={currentSelectedCandidate}
-            onConfirmInterview={handleConfirmInterview}
-            onInterviewerChange={handleInterviewerChange}
-            selectedTimeSlot={selectedTimeSlot}
+    <div className="flex flex-col lg:flex-row gap-2 w-full overflow-hidden">
+      {/* Interview Calendar - Takes full width on mobile, 2/3 on desktop */}
+      <div className="w-full lg:flex-2 min-w-0 h-72 lg:h-screen">
+        <div
+          className={`h-full rounded-lg border ${
+            isDarkMode
+              ? "bg-gray-800 border-gray-700"
+              : "bg-white border-gray-200"
+          } shadow-sm overflow-hidden`}
+        >
+          <InterviewCalendar
+            events={allEvents}
+            currentView={currentView}
+            onViewChange={handleViewChange}
+            onEventSelect={handleEventSelect}
           />
-        )}
+        </div>
+      </div>
 
-        <ScheduledInterview />
+      {/* Interview Scheduling Panel - Takes full width on mobile, 1/3 on desktop */}
+      <div className="w-full lg:flex-1 min-w-0 lg:h-screen">
+        <div
+          className={`h-full p-3 rounded-lg border ${
+            isDarkMode
+              ? "bg-gray-800 border-gray-700"
+              : "bg-white border-gray-200"
+          } shadow-sm`}
+        >
+          <h2
+            className={`text-lg font-bold mb-2 ${
+              isDarkMode ? "text-white" : "text-gray-900"
+            }`}
+          >
+            Interview Scheduling
+          </h2>
+
+          <CalendarLegend />
+
+          <CandidateSelector
+            onCandidateChange={handleCandidateChange}
+            candidates={candidates}
+            selectedCandidateId={currentSelectedCandidate?.id || null}
+            scheduledInterviews={scheduledInterviews}
+          />
+
+          {currentSelectedCandidate && (
+            <CandidateInfo
+              candidate={currentSelectedCandidate}
+              onConfirmInterview={handleConfirmInterview}
+              onInterviewerChange={handleInterviewerChange}
+              selectedTimeSlot={selectedTimeSlot}
+            />
+          )}
+
+          <ScheduledInterview />
+        </div>
       </div>
     </div>
   );
