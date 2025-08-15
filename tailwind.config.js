@@ -38,6 +38,21 @@ module.exports = {
           dark: '#495057',
         },
         
+        // Blue color scheme
+        'blue': {
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+          800: '#1e40af',
+          900: '#1e3a8a',
+          950: '#172554',
+        },
+        
         // UI Colors
         'ui': {
           'bg-light': '#f8f9fa',
@@ -137,13 +152,23 @@ module.exports = {
           fontSize: theme('fontSize.sm'),
           fontWeight: '500',
           transition: 'all 0.2s ease-in-out',
+          transform: 'translateZ(0)',
         },
         '.btn-primary': {
           backgroundColor: theme('colors.interviewer.DEFAULT'),
-          color: 'white',
+          color: theme('colors.gray.100'),
           '&:hover': {
             backgroundColor: theme('colors.interviewer.dark'),
+            color: theme('colors.gray.200'),
             boxShadow: theme('boxShadow.button-hover'),
+            transform: 'scale(1.05) translateZ(0)',
+          },
+          '&:active': {
+            transform: 'scale(0.95) translateZ(0)',
+          },
+          '&:focus': {
+            outline: 'none',
+            boxShadow: `0 0 0 4px ${theme('colors.interviewer.DEFAULT')}30`,
           },
         },
         '.btn-success': {
@@ -168,6 +193,30 @@ module.exports = {
           '&:hover': {
             backgroundColor: theme('colors.scheduled.dark'),
             boxShadow: theme('boxShadow.button-hover'),
+          },
+        },
+        '.btn-blue': {
+          backgroundColor: theme('colors.blue.600'),
+          color: theme('colors.gray.100'),
+          borderRadius: theme('borderRadius.5'),
+          padding: '10px 20px',
+          cursor: 'pointer',
+          fontSize: theme('fontSize.sm'),
+          fontWeight: '500',
+          transition: 'all 0.2s ease-in-out',
+          transform: 'translateZ(0)',
+          '&:hover': {
+            backgroundColor: theme('colors.blue.700'),
+            color: theme('colors.gray.200'),
+            boxShadow: theme('boxShadow.button-hover'),
+            transform: 'scale(1.05) translateZ(0)',
+          },
+          '&:active': {
+            transform: 'scale(0.95) translateZ(0)',
+          },
+          '&:focus': {
+            outline: 'none',
+            boxShadow: `0 0 0 4px ${theme('colors.blue.500')}30`,
           },
         },
         

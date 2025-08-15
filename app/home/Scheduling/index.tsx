@@ -140,27 +140,20 @@ export default function Scheduling() {
   }
 
   return (
-    <div
-      style={{
-        padding: "20px",
-        display: "flex",
-        flexDirection: "row",
-        gap: "20px",
-      }}
-    >
-      <InterviewCalendar
+    <div className="flex flex-row gap-5 w-full">
+      {/* <InterviewCalendar
         events={allEvents}
         currentView={currentView}
         onViewChange={handleViewChange}
         onEventSelect={handleEventSelect}
-      />
+      /> */}
 
-      <div style={{ marginBottom: "30px" }}>
-        <h1 style={{ color: "#333", marginBottom: "20px" }}>
+      <div className="flex-1">
+        <h1 className="text-3xl font-bold text-primary mb-6">
           Interview Scheduling
         </h1>
 
-        <CalendarLegend />
+        {/* <CalendarLegend />
 
         <CandidateSelector
           onCandidateChange={handleCandidateChange}
@@ -180,7 +173,7 @@ export default function Scheduling() {
           />
         )}
 
-        <ScheduledInterview />
+        <ScheduledInterview /> */}
       </div>
     </div>
   );
