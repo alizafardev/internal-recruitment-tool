@@ -43,6 +43,17 @@ const CalendarLegend = () => (
       ></div>
       <span>Overlapping (Schedulable)</span>
     </div>
+    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+      <div
+        style={{
+          width: "20px",
+          height: "20px",
+          backgroundColor: "#fd7e14",
+          borderRadius: "4px",
+        }}
+      ></div>
+      <span>Scheduled Interviews</span>
+    </div>
   </div>
 );
 

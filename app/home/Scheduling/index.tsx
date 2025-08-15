@@ -2,21 +2,8 @@
 
 import { View, Views } from "react-big-calendar";
 import { useEffect, useState } from "react";
-import { Interviewer } from "../../types";
-
+import { Interviewer, CalendarEvent } from "../../types";
 import { generateCalendarEvents } from "./utils";
-
-interface CalendarEvent {
-  id: string;
-  title: string;
-  start: Date;
-  end: Date;
-  resource: {
-    slot?: { start: string; end: string };
-    availableInterviewers?: Interviewer[];
-  };
-  eventType: "interviewer" | "candidate" | "overlap";
-}
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
   setCurrentSelectedCandidate,
@@ -120,22 +107,33 @@ export default function Scheduling() {
   };
 
   const handleEventSelect = (event: CalendarEvent) => {
-    if (event.eventType === "overlap" && event.resource.availableInterviewers) {
+    if (
+      event.eventType === "overlap" &&
+      "availableInterviewers" in event.resource &&
+      event.resource.availableInterviewers
+    ) {
       setSelectedTimeSlot({
         start: event.start,
         end: event.end,
         availableInterviewers: event.resource.availableInterviewers,
       });
+    } else if (event.eventType === "scheduled") {
+      // Prevent selection of scheduled interviews
+      alert("This time slot is already scheduled for an interview.");
     }
   };
 
   // Generate events for calendar display
-  const allEvents = currentSelectedCandidate
-    ? generateCalendarEvents(currentSelectedCandidate, {
-        candidates,
-        interviewer: interviewers,
-      })
-    : [];
+  // Always show interviewer availability and scheduled interviews
+  // Only show candidate events and overlaps when a candidate is selected
+  const allEvents = generateCalendarEvents(
+    currentSelectedCandidate,
+    {
+      candidates,
+      interviewer: interviewers,
+    },
+    scheduledInterviews
+  );
 
   if (!isLoaded) {
     return <div>Loading data...</div>;

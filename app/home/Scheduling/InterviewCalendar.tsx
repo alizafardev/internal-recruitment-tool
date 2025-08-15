@@ -1,18 +1,9 @@
 import { Calendar, momentLocalizer, View } from "react-big-calendar";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
+import { CalendarEvent } from "../../types";
 
 const localizer = momentLocalizer(moment);
-
-interface CalendarEvent {
-  id: string;
-  title: string;
-  start: Date;
-  end: Date;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  resource: any;
-  eventType: "interviewer" | "candidate" | "overlap";
-}
 
 interface InterviewCalendarProps {
   events: CalendarEvent[];
@@ -51,6 +42,15 @@ const InterviewCalendar = ({
         style = {
           backgroundColor: "#dc3545",
           borderColor: "#dc3545",
+          color: "white",
+          borderRadius: "4px",
+          fontWeight: "bold",
+        };
+        break;
+      case "scheduled":
+        style = {
+          backgroundColor: "#fd7e14",
+          borderColor: "#fd7e14",
           color: "white",
           borderRadius: "4px",
           fontWeight: "bold",
