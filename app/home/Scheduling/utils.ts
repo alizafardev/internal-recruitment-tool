@@ -1,5 +1,7 @@
-import { TimeSlot, Candidate, Interviewer } from "../../types";
 import { 
+  TimeSlot,
+  Candidate,
+  Interviewer,
   CalendarEvent, 
   CalendarEventType, 
   CalendarEventResource, 
@@ -7,7 +9,7 @@ import {
   OverlappingSlot, 
   CalendarData, 
   EventTimeRange 
-} from "./types";
+} from "../../types";
 
 // Helper function to convert 24-hour time to 12-hour format
 const convertTo12HourFormat = (time: string): string => {
