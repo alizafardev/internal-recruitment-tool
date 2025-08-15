@@ -6,6 +6,8 @@ interface CandidateSelectorProps {
   currentView: View;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   candidates: any[];
+  selectedCandidateId?: number | null;
+  scheduledInterviews?: Array<{ candidate: string }>;
 }
 
 const CandidateSelector = ({
@@ -13,6 +15,8 @@ const CandidateSelector = ({
   onViewChange,
   currentView,
   candidates,
+  selectedCandidateId,
+  scheduledInterviews = [],
 }: CandidateSelectorProps) => (
   <div
     style={{
@@ -25,6 +29,7 @@ const CandidateSelector = ({
     <label style={{ fontWeight: "bold" }}>Select Candidate:</label>
     <select
       onChange={onCandidateChange}
+      value={selectedCandidateId || ""}
       style={{
         padding: "8px 12px",
         borderRadius: "4px",
@@ -32,11 +37,21 @@ const CandidateSelector = ({
       }}
     >
       <option value="">Choose a candidate...</option>
-      {candidates.map((candidate) => (
-        <option key={candidate.id} value={candidate.id}>
-          {candidate.name}
-        </option>
-      ))}
+      {candidates.map((candidate) => {
+        const hasScheduledInterview = scheduledInterviews.some(
+          (interview) => interview.candidate === candidate.name
+        );
+        return (
+          <option
+            key={candidate.id}
+            value={candidate.id}
+            disabled={hasScheduledInterview}
+          >
+            {candidate.name}{" "}
+            {hasScheduledInterview ? "(Interview Scheduled)" : ""}
+          </option>
+        );
+      })}
     </select>
 
     <label style={{ fontWeight: "bold", marginLeft: "20px" }}>View:</label>

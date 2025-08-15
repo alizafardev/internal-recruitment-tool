@@ -18,12 +18,14 @@ interface InterviewCalendarProps {
   events: CalendarEvent[];
   currentView: View;
   onViewChange: (view: View) => void;
+  onEventSelect?: (event: CalendarEvent) => void;
 }
 
 const InterviewCalendar = ({
   events,
   currentView,
   onViewChange,
+  onEventSelect,
 }: InterviewCalendarProps) => {
   const eventPropGetter = (event: CalendarEvent) => {
     let style: React.CSSProperties = {};
@@ -85,7 +87,7 @@ const InterviewCalendar = ({
         timeslots={2}
         selectable
         eventPropGetter={eventPropGetter}
-        onSelectEvent={(event) => console.log("Selected event:", event)}
+        onSelectEvent={(event) => onEventSelect && onEventSelect(event)}
         onSelectSlot={(slotInfo) => console.log("Selected slot:", slotInfo)}
         style={{ height: "100%" }}
       />

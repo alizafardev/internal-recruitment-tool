@@ -1,32 +1,54 @@
 import { TimeSlot, Candidate, Interviewer } from "../../types";
 
-// Find overlapping time slots between candidate and interviewers
+// Find overlapping time slots between candidate and interviewers with interviewer info
 export const findOverlappingSlots = (
   candidateSlots: TimeSlot[],
-  interviewerSlots: TimeSlot[]
-): TimeSlot[] => {
-  const overlapping: TimeSlot[] = [];
+  interviewers: Interviewer[]
+): Array<{ slot: TimeSlot; availableInterviewers: Interviewer[] }> => {
+  const overlapping: Array<{ slot: TimeSlot; availableInterviewers: Interviewer[] }> = [];
 
   candidateSlots.forEach((candidateSlot) => {
-    interviewerSlots.forEach((interviewerSlot) => {
-      const candidateStart = new Date(candidateSlot.start);
-      const candidateEnd = new Date(candidateSlot.end);
-      const interviewerStart = new Date(interviewerSlot.start);
-      const interviewerEnd = new Date(interviewerSlot.end);
+    const availableInterviewers: Interviewer[] = [];
+    
+    interviewers.forEach((interviewer) => {
+      interviewer.availability.forEach((interviewerSlot) => {
+        const candidateStart = new Date(candidateSlot.start);
+        const candidateEnd = new Date(candidateSlot.end);
+        const interviewerStart = new Date(interviewerSlot.start);
+        const interviewerEnd = new Date(interviewerSlot.end);
 
-      if (candidateStart < interviewerEnd && candidateEnd > interviewerStart) {
-        const overlapStart = new Date(
-          Math.max(candidateStart.getTime(), interviewerStart.getTime())
-        );
-        const overlapEnd = new Date(
-          Math.min(candidateEnd.getTime(), interviewerEnd.getTime())
-        );
+        if (candidateStart < interviewerEnd && candidateEnd > interviewerStart) {
+          const overlapStart = new Date(
+            Math.max(candidateStart.getTime(), interviewerStart.getTime())
+          );
+          const overlapEnd = new Date(
+            Math.min(candidateEnd.getTime(), interviewerEnd.getTime())
+          );
 
-        overlapping.push({
-          start: overlapStart.toISOString(),
-          end: overlapEnd.toISOString(),
-        });
-      }
+          const overlapSlot = {
+            start: overlapStart.toISOString(),
+            end: overlapEnd.toISOString(),
+          };
+
+          // Check if this overlap already exists
+          const existingOverlap = overlapping.find(
+            (item) => 
+              item.slot.start === overlapSlot.start && 
+              item.slot.end === overlapSlot.end
+          );
+
+          if (existingOverlap) {
+            if (!existingOverlap.availableInterviewers.find(i => i.id === interviewer.id)) {
+              existingOverlap.availableInterviewers.push(interviewer);
+            }
+          } else {
+            overlapping.push({
+              slot: overlapSlot,
+              availableInterviewers: [interviewer]
+            });
+          }
+        }
+      });
     });
   });
 
@@ -76,13 +98,16 @@ export const generateCalendarEvents = (
   const overlappingEvents = selectedCandidate
     ? findOverlappingSlots(
         selectedCandidate.availability,
-        data.interviewer.flatMap((i: Interviewer) => i.availability)
-      ).map((slot, index) => ({
+        data.interviewer
+      ).map((overlapData, index) => ({
         id: `overlap-${selectedCandidate.id}-${index}`,
-        title: `Available: ${selectedCandidate.name} + Interviewers`,
-        start: new Date(slot.start),
-        end: new Date(slot.end),
-        resource: slot,
+        title: `Available: ${selectedCandidate.name} + ${overlapData.availableInterviewers.length} Interviewer(s)`,
+        start: new Date(overlapData.slot.start),
+        end: new Date(overlapData.slot.end),
+        resource: {
+          slot: overlapData.slot,
+          availableInterviewers: overlapData.availableInterviewers
+        },
         eventType: "overlap" as const,
       }))
     : [];

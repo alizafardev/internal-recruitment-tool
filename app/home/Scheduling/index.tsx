@@ -2,19 +2,28 @@
 
 import { View, Views } from "react-big-calendar";
 import { useEffect, useState } from "react";
+import { Interviewer } from "../../types";
 
 import { generateCalendarEvents } from "./utils";
+
+interface CalendarEvent {
+  id: string;
+  title: string;
+  start: Date;
+  end: Date;
+  resource: {
+    slot?: { start: string; end: string };
+    availableInterviewers?: Interviewer[];
+  };
+  eventType: "interviewer" | "candidate" | "overlap";
+}
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
   setCurrentSelectedCandidate,
   setCurrentSelectedInterviewer,
   addScheduledInterview,
 } from "../../store/slices/schedulingSlice";
-import {
-  loadData,
-  updateCandidate,
-  updateInterviewer,
-} from "../../store/slices/databaseSlice";
+import { loadData } from "../../store/slices/databaseSlice";
 import CalendarLegend from "./CalendarLegend";
 import CandidateSelector from "./CandidateSelector";
 import CandidateInfo from "./CandidateInfo";
@@ -23,14 +32,22 @@ import ScheduledInterview from "./ScheduledInterview";
 
 export default function Scheduling() {
   const dispatch = useAppDispatch();
-  const { currentSelectedCandidate, currentSelectedInterviewer } =
-    useAppSelector((state) => state.scheduling);
+  const {
+    currentSelectedCandidate,
+    currentSelectedInterviewer,
+    scheduledInterviews,
+  } = useAppSelector((state) => state.scheduling);
   const { candidates, interviewers, isLoaded } = useAppSelector(
     (state) => state.db
   );
 
-  // Local state for view
+  // Local state for view and selected time slot
   const [currentView, setCurrentView] = useState<View>(Views.WEEK);
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState<{
+    start: Date;
+    end: Date;
+    availableInterviewers: Interviewer[];
+  } | null>(null);
 
   // Load data on component mount
   useEffect(() => {
@@ -55,49 +72,61 @@ export default function Scheduling() {
       dispatch(setCurrentSelectedInterviewer(interviewer));
     }
   };
-
   const handleConfirmInterview = () => {
-    if (currentSelectedCandidate && currentSelectedInterviewer) {
+    if (
+      currentSelectedCandidate &&
+      currentSelectedInterviewer &&
+      selectedTimeSlot
+    ) {
       // Create new interview details
       const newInterview = {
         candidate: currentSelectedCandidate.name,
         interviewer: currentSelectedInterviewer.name,
-        date: new Date().toLocaleDateString("en-US", {
+        date: selectedTimeSlot.start.toLocaleDateString("en-US", {
           weekday: "short",
           month: "short",
           day: "2-digit",
         }),
-        startTime: "09:00",
-        endTime: "09:30",
+        startTime: selectedTimeSlot.start.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+        endTime: selectedTimeSlot.end.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
       };
 
       // Add the new interview
       dispatch(addScheduledInterview(newInterview));
 
-      // Remove availability slot from candidate
-      const updatedCandidate = {
-        ...currentSelectedCandidate,
-        availability: currentSelectedCandidate.availability.slice(1), // Remove first slot
-      };
-      dispatch(updateCandidate(updatedCandidate));
+      // Reset selected candidate and interviewer
+      dispatch(setCurrentSelectedCandidate(null));
+      dispatch(setCurrentSelectedInterviewer(null));
 
-      // Remove availability slot from interviewer
-      const updatedInterviewer = {
-        ...currentSelectedInterviewer,
-        availability: currentSelectedInterviewer.availability.slice(1), // Remove first slot
-      };
-      dispatch(updateInterviewer(updatedInterviewer));
+      // Clear selected time slot
+      setSelectedTimeSlot(null);
 
       alert(
         `Interview scheduled for ${currentSelectedCandidate.name} with ${currentSelectedInterviewer.name}`
       );
     } else {
-      alert("Please select both a candidate and an interviewer");
+      alert("Please select a candidate, interviewer, and a time slot");
     }
   };
 
   const handleViewChange = (view: View) => {
     setCurrentView(view);
+  };
+
+  const handleEventSelect = (event: CalendarEvent) => {
+    if (event.eventType === "overlap" && event.resource.availableInterviewers) {
+      setSelectedTimeSlot({
+        start: event.start,
+        end: event.end,
+        availableInterviewers: event.resource.availableInterviewers,
+      });
+    }
   };
 
   // Generate events for calendar display
@@ -125,6 +154,7 @@ export default function Scheduling() {
         events={allEvents}
         currentView={currentView}
         onViewChange={handleViewChange}
+        onEventSelect={handleEventSelect}
       />
 
       <div style={{ marginBottom: "30px" }}>
@@ -139,6 +169,8 @@ export default function Scheduling() {
           onViewChange={handleViewChange}
           currentView={currentView}
           candidates={candidates}
+          selectedCandidateId={currentSelectedCandidate?.id || null}
+          scheduledInterviews={scheduledInterviews}
         />
 
         {currentSelectedCandidate && (
@@ -146,10 +178,11 @@ export default function Scheduling() {
             candidate={currentSelectedCandidate}
             onConfirmInterview={handleConfirmInterview}
             onInterviewerChange={handleInterviewerChange}
+            selectedTimeSlot={selectedTimeSlot}
           />
         )}
 
-        {currentSelectedCandidate && <ScheduledInterview />}
+        <ScheduledInterview />
       </div>
     </div>
   );
