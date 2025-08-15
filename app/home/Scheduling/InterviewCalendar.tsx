@@ -101,6 +101,8 @@ const InterviewCalendar = ({
         step={30}
         timeslots={2}
         selectable
+        min={new Date(0, 0, 0, 8, 0, 0)} // 8:00 AM
+        max={new Date(0, 0, 0, 18, 0, 0)} // 6:00 PM
         eventPropGetter={eventPropGetter}
         onSelectEvent={(event) => onEventSelect && onEventSelect(event)}
         onSelectSlot={(slotInfo) => console.log("Selected slot:", slotInfo)}

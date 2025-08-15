@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { Candidate, Interviewer } from '../../types';
-import data from '../services/data.json';
+import { getPopulatedData } from '../services/dataService';
 
 export interface ScheduledInterview {
   id: string;
@@ -36,17 +36,11 @@ const databaseSlice = createSlice({
   initialState,
   reducers: {
     loadData: (state) => {
-      // Filter candidates to only include those with new TimeSlot format
-      const validCandidates = data.candidates.filter(candidate => 
-        candidate.availability && 
-        Array.isArray(candidate.availability) &&
-        candidate.availability.length > 0 &&
-        typeof candidate.availability[0] === 'object' &&
-        'start' in candidate.availability[0]
-      ) as Candidate[];
+      // Use service function to populate data with generated availability
+      const populatedData = getPopulatedData();
       
-      state.candidates = validCandidates;
-      state.interviewers = data.interviewer;
+      state.candidates = populatedData.candidates;
+      state.interviewers = populatedData.interviewers;
       state.isLoaded = true;
     },
     updateCandidate: (state, action: PayloadAction<Candidate>) => {
