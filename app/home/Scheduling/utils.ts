@@ -11,11 +11,11 @@ import {
   EventTimeRange 
 } from "../../types";
 
-// Helper function to convert 24-hour time to 12-hour format
-const convertTo12HourFormat = (time: string): string => {
-  if (!time.includes(':')) return time;
+// Helper function to convert 24-hour time to 12-hour AM/PM format
+export const convertTo12HourFormat = (time: string): string => {
+  if (!time.includes(":")) return time;
   
-  const [hours, minutes] = time.split(':');
+  const [hours, minutes] = time.split(":");
   const hour = parseInt(hours);
   const minute = parseInt(minutes);
   

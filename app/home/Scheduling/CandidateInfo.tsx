@@ -1,6 +1,7 @@
 import { Candidate, Interviewer } from "../../types";
 import { useAppSelector } from "../../store/hooks";
 import { useTheme } from "../../contexts/ThemeContext";
+import { convertTo12HourFormat } from "./utils";
 
 interface CandidateInfoProps {
   candidate: Candidate;
@@ -69,15 +70,13 @@ const CandidateInfo = ({
             className={`mb-4 ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}
           >
             <span className="font-medium">Time:</span>{" "}
-            {selectedTimeSlot.start.toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}{" "}
+            {convertTo12HourFormat(
+              selectedTimeSlot.start.toTimeString().slice(0, 5)
+            )}{" "}
             -{" "}
-            {selectedTimeSlot.end.toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
+            {convertTo12HourFormat(
+              selectedTimeSlot.end.toTimeString().slice(0, 5)
+            )}
           </p>
 
           <div className="mb-4">
