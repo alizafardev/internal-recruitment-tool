@@ -110,36 +110,42 @@ const InterviewCalendar = ({
         className={`${isDarkMode ? "dark" : "light"}`}
         components={{
           toolbar: (props) => (
-            <div className={`rbc-toolbar ${isDarkMode ? "dark" : "light"}`}>
-              <div className="rbc-btn-group">
+            <div className={`rbc-toolbar ${isDarkMode ? "dark" : "light"} p-4`}>
+              <div className="rbc-btn-group mr-6 ml-4">
                 <button
                   type="button"
                   onClick={() => props.onNavigate("PREV")}
-                  className={`rbc-btn cursor-pointer ${isDarkMode ? "dark" : "light"}`}
+                  className={`rbc-btn cursor-pointer ${
+                    isDarkMode ? "dark" : "light"
+                  }`}
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => props.onNavigate("TODAY")}
-                  className={`rbc-btn cursor-pointer ${isDarkMode ? "dark" : "light"}`}
+                  className={`rbc-btn cursor-pointer ${
+                    isDarkMode ? "dark" : "light"
+                  }`}
                 >
                   Today
                 </button>
                 <button
                   type="button"
                   onClick={() => props.onNavigate("NEXT")}
-                  className={`rbc-btn cursor-pointer ${isDarkMode ? "dark" : "light"}`}
+                  className={`rbc-btn cursor-pointer ${
+                    isDarkMode ? "dark" : "light"
+                  }`}
                 >
                   Next
                 </button>
               </div>
-              <div className="rbc-toolbar-label">{props.label}</div>
-              <div className="rbc-btn-group">
+              <div className="rbc-toolbar-label mx-8">{props.label}</div>
+              <div className="rbc-btn-group ml-6 mr-4">
                 <button
                   type="button"
                   onClick={() => props.onView("week")}
-                  className={`rbc-btn ${
+                  className={`rbc-btn cursor-pointer ${
                     props.view === "week" ? "rbc-active" : ""
                   } ${isDarkMode ? "dark" : "light"}`}
                 >
@@ -148,7 +154,7 @@ const InterviewCalendar = ({
                 <button
                   type="button"
                   onClick={() => props.onView("day")}
-                  className={`rbc-btn ${
+                  className={`rbc-btn cursor-pointer ${
                     props.view === "day" ? "rbc-active" : ""
                   } ${isDarkMode ? "dark" : "light"}`}
                 >

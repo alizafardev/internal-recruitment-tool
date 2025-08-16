@@ -175,7 +175,7 @@ export default function Scheduling() {
   }
 
   return (
-    <div className="flex flex-col lg:flex-row gap-2 w-full overflow-hidden">
+    <div className="flex flex-col lg:flex-row gap-2 w-full">
       {/* Interview Calendar - Takes full width on mobile, 2/3 on desktop */}
       <div className="w-full lg:flex-2 min-w-0 h-72 lg:h-screen">
         <div
@@ -195,9 +195,9 @@ export default function Scheduling() {
       </div>
 
       {/* Interview Scheduling Panel - Takes full width on mobile, 1/3 on desktop */}
-      <div className="w-full lg:flex-1 min-w-0 lg:h-screen">
+      <div className="w-full lg:flex-1 min-w-0">
         <div
-          className={`h-full p-3 rounded-lg border ${
+          className={`p-3 rounded-lg border ${
             isDarkMode
               ? "bg-gray-800 border-gray-700"
               : "bg-white border-gray-200"
