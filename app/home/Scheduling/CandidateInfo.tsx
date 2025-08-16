@@ -1,6 +1,7 @@
 import { Candidate, Interviewer } from "../../types";
 import { useAppSelector } from "../../store/hooks";
 import { useTheme } from "../../contexts/ThemeContext";
+import { convertTo12HourFormat } from "./utils";
 
 interface CandidateInfoProps {
   candidate: Candidate;
@@ -69,15 +70,13 @@ const CandidateInfo = ({
             className={`mb-4 ${isDarkMode ? "text-gray-300" : "text-gray-700"}`}
           >
             <span className="font-medium">Time:</span>{" "}
-            {selectedTimeSlot.start.toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}{" "}
+            {convertTo12HourFormat(
+              selectedTimeSlot.start.toTimeString().slice(0, 5)
+            )}{" "}
             -{" "}
-            {selectedTimeSlot.end.toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
+            {convertTo12HourFormat(
+              selectedTimeSlot.end.toTimeString().slice(0, 5)
+            )}
           </p>
 
           <div className="mb-4">
@@ -114,7 +113,7 @@ const CandidateInfo = ({
       <button
         onClick={onConfirmInterview}
         disabled={!selectedTimeSlot || !currentSelectedInterviewer}
-        className={`px-5 py-2 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+        className={`px-5 py-2 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer ${
           selectedTimeSlot && currentSelectedInterviewer
             ? isDarkMode
               ? "bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg hover:scale-105"

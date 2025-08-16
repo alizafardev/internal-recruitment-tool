@@ -1,9 +1,12 @@
 "use client";
 
+// External libraries
 import { View, Views } from "react-big-calendar";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+
+// Internal imports
 import { Interviewer, CalendarEvent } from "../../types";
-import { generateCalendarEvents } from "./utils";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
   setCurrentSelectedCandidate,
@@ -12,6 +15,9 @@ import {
 } from "../../store/slices/schedulingSlice";
 import { loadData } from "../../store/slices/databaseSlice";
 import { useTheme } from "../../contexts/ThemeContext";
+import { generateCalendarEvents } from "./utils";
+
+// Component imports
 import CalendarLegend from "./CalendarLegend";
 import CandidateSelector from "./CandidateSelector";
 import CandidateInfo from "./CandidateInfo";
@@ -38,6 +44,15 @@ export default function Scheduling() {
     availableInterviewers: Interviewer[];
   } | null>(null);
 
+  // Helper function to format time consistently without AM/PM issues
+  const formatTime = (date: Date) => {
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    return `${hours.toString().padStart(2, "0")}:${minutes
+      .toString()
+      .padStart(2, "0")}`;
+  };
+
   // Load data on component mount
   useEffect(() => {
     if (!isLoaded) {
@@ -61,12 +76,25 @@ export default function Scheduling() {
       dispatch(setCurrentSelectedInterviewer(interviewer));
     }
   };
+
   const handleConfirmInterview = () => {
     if (
       currentSelectedCandidate &&
       currentSelectedInterviewer &&
       selectedTimeSlot
     ) {
+      // Check if the selected time slot is in the past
+      const now = new Date();
+      const selectedStartTime = new Date(selectedTimeSlot.start);
+
+      // If the selected time is in the past, prevent scheduling
+      if (selectedStartTime < now) {
+        toast.error(
+          "Cannot schedule interviews for past dates and times. Please select a future time slot."
+        );
+        return;
+      }
+
       // Create new interview details
       const newInterview = {
         candidate: currentSelectedCandidate.name,
@@ -76,14 +104,8 @@ export default function Scheduling() {
           month: "short",
           day: "2-digit",
         }),
-        startTime: selectedTimeSlot.start.toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-        endTime: selectedTimeSlot.end.toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
+        startTime: formatTime(selectedTimeSlot.start),
+        endTime: formatTime(selectedTimeSlot.end),
       };
 
       // Add the new interview
@@ -96,11 +118,11 @@ export default function Scheduling() {
       // Clear selected time slot
       setSelectedTimeSlot(null);
 
-      alert(
+      toast.success(
         `Interview scheduled for ${currentSelectedCandidate.name} with ${currentSelectedInterviewer.name}`
       );
     } else {
-      alert("Please select a candidate, interviewer, and a time slot");
+      toast.warning("Please select a candidate, interviewer, and a time slot");
     }
   };
 
@@ -114,6 +136,15 @@ export default function Scheduling() {
       "availableInterviewers" in event.resource &&
       event.resource.availableInterviewers
     ) {
+      // Check if the selected time slot is in the past
+      const now = new Date();
+      if (event.start < now) {
+        toast.error(
+          "Cannot select past time slots. Please choose a future time slot."
+        );
+        return;
+      }
+
       setSelectedTimeSlot({
         start: event.start,
         end: event.end,
@@ -121,7 +152,7 @@ export default function Scheduling() {
       });
     } else if (event.eventType === "scheduled") {
       // Prevent selection of scheduled interviews
-      alert("This time slot is already scheduled for an interview.");
+      toast.warning("This time slot is already scheduled for an interview.");
     }
   };
 
@@ -150,7 +181,7 @@ export default function Scheduling() {
   }
 
   return (
-    <div className="flex flex-col lg:flex-row gap-2 w-full overflow-hidden">
+    <div className="flex flex-col lg:flex-row gap-2 w-full">
       {/* Interview Calendar - Takes full width on mobile, 2/3 on desktop */}
       <div className="w-full lg:flex-2 min-w-0 h-72 lg:h-screen">
         <div
@@ -170,9 +201,9 @@ export default function Scheduling() {
       </div>
 
       {/* Interview Scheduling Panel - Takes full width on mobile, 1/3 on desktop */}
-      <div className="w-full lg:flex-1 min-w-0 lg:h-screen">
+      <div className="w-full lg:flex-1 min-w-0">
         <div
-          className={`h-full p-3 rounded-lg border ${
+          className={`p-3 rounded-lg border ${
             isDarkMode
               ? "bg-gray-800 border-gray-700"
               : "bg-white border-gray-200"
