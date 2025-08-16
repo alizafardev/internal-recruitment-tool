@@ -83,10 +83,6 @@ const InterviewCalendar = ({
     setDate(newDate);
   };
 
-  const handleToday = () => {
-    setDate(new Date());
-  };
-
   return (
     <div className="h-full w-full overflow-hidden">
       <Calendar

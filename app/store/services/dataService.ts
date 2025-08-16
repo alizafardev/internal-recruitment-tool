@@ -2,7 +2,7 @@ import { Candidate, Interviewer } from '../../types';
 import data from './data.json';
 
 // Generate random availability slots for a given date range
-const generateAvailabilitySlots = (maxSlots: number = 10) => {
+export const generateAvailabilitySlots = (maxSlots: number = 10) => {
   const slots = [];
   
   // Set date range: 2 days before today to 2 weeks from today
