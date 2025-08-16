@@ -1,9 +1,9 @@
 import { useTheme } from "../../contexts/ThemeContext";
+import { Candidate } from "../../types";
 
 interface CandidateSelectorProps {
   onCandidateChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  candidates: any[];
+  candidates: Candidate[];
   selectedCandidateId?: number | null;
   scheduledInterviews?: Array<{ candidate: string }>;
 }
@@ -17,9 +17,9 @@ const CandidateSelector = ({
   const { isDarkMode } = useTheme();
 
   return (
-    <div className="flex items-center gap-5 mb-5">
+    <div className="flex items-center gap-3 mb-3">
       <label
-        className={`font-semibold ${
+        className={`text-sm font-medium ${
           isDarkMode ? "text-gray-300" : "text-gray-700"
         }`}
       >
@@ -28,7 +28,7 @@ const CandidateSelector = ({
       <select
         onChange={onCandidateChange}
         value={selectedCandidateId || ""}
-        className={`px-3 py-2 rounded-md border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
+        className={`px-2 py-1 rounded border text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 transition-colors ${
           isDarkMode
             ? "bg-gray-700 border-gray-600 text-gray-200 placeholder-gray-400"
             : "bg-white border-gray-300 text-gray-700 placeholder-gray-500"

@@ -113,7 +113,7 @@ const CandidateInfo = ({
       <button
         onClick={onConfirmInterview}
         disabled={!selectedTimeSlot || !currentSelectedInterviewer}
-        className={`px-5 py-2 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+        className={`px-5 py-2 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer ${
           selectedTimeSlot && currentSelectedInterviewer
             ? isDarkMode
               ? "bg-blue-600 hover:bg-blue-700 text-white shadow-md hover:shadow-lg hover:scale-105"

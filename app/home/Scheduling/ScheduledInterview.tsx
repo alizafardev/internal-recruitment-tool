@@ -10,24 +10,50 @@ const ScheduledInterview = () => {
 
   if (loading) {
     return (
-      <div className={`${isDarkMode ? "text-gray-300" : "text-gray-600"}`}>
-        Loading scheduled interviews...
+      <div
+        className={`mt-6 p-4 rounded-lg border text-center ${
+          isDarkMode
+            ? "text-orange-300 bg-gray-800 border-orange-500/30"
+            : "text-orange-600 bg-orange-50 border-orange-200"
+        }`}
+      >
+        <div className="text-lg font-medium">
+          Loading scheduled interviews...
+        </div>
       </div>
     );
   }
 
   if (error) {
-    return <div className="text-red-500">Error: {error}</div>;
+    return (
+      <div
+        className={`mt-6 p-4 rounded-lg border text-center ${
+          isDarkMode
+            ? "text-red-400 bg-gray-800 border-red-500/30"
+            : "text-red-600 bg-red-50 border-red-200"
+        }`}
+      >
+        <div className="text-lg font-medium">Error: {error}</div>
+      </div>
+    );
   }
 
   return (
-    <div className="mt-4">
+    <div
+      className={`mt-6 p-4 rounded-lg border ${
+        isDarkMode
+          ? "bg-gray-700/50 border-gray-600"
+          : "bg-gray-50/50 border-gray-200"
+      }`}
+    >
       <h3
-        className={`text-lg font-semibold mb-3 ${
-          isDarkMode ? "text-white" : "text-gray-800"
+        className={`text-xl font-bold mb-4 pb-2 border-b ${
+          isDarkMode
+            ? "text-orange-300 border-orange-500"
+            : "text-orange-600 border-orange-400"
         }`}
       >
-        Scheduled Interviews
+        📅 Scheduled Interviews
       </h3>
       {scheduledInterviews.length > 0 ? (
         <div className="space-y-3">
@@ -37,8 +63,8 @@ const ScheduledInterview = () => {
                 key={index}
                 className={`p-4 rounded-lg border transition-all duration-200 ease-in-out cursor-pointer ${
                   isDarkMode
-                    ? "bg-gray-800 border-gray-700 hover:bg-gray-700 hover:shadow-lg hover:scale-105"
-                    : "bg-gray-50 border-gray-200 hover:bg-gray-100 hover:shadow-md hover:scale-105"
+                    ? "bg-gray-800 border-orange-500/30 hover:bg-gray-700 hover:border-orange-400 hover:shadow-lg hover:scale-105"
+                    : "bg-gray-50 border-orange-200 hover:bg-orange-50 hover:border-orange-300 hover:shadow-md hover:scale-105"
                 }`}
               >
                 <div className="grid grid-cols-2 gap-2 text-sm">
@@ -116,11 +142,11 @@ const ScheduledInterview = () => {
         <div
           className={`text-center py-6 rounded-lg border ${
             isDarkMode
-              ? "text-gray-400 bg-gray-800 border-gray-700"
-              : "text-gray-500 bg-gray-50 border-gray-200"
+              ? "text-orange-300 bg-gray-800 border-orange-500/30"
+              : "text-orange-600 bg-orange-50 border-orange-200"
           }`}
         >
-          <p>No interviews scheduled yet!</p>
+          <p className="text-lg font-medium">No interviews scheduled yet!</p>
         </div>
       )}
     </div>
