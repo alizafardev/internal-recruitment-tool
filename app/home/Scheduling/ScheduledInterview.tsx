@@ -1,5 +1,6 @@
 import { useAppSelector } from "@/app/store/hooks";
 import { useTheme } from "../../contexts/ThemeContext";
+import { convertTo12HourFormat } from "./utils";
 
 const ScheduledInterview = () => {
   const { isDarkMode } = useTheme();
@@ -102,7 +103,8 @@ const ScheduledInterview = () => {
                         isDarkMode ? "text-gray-400" : "text-gray-600"
                       }`}
                     >
-                      {startTime} - {endTime}
+                      {convertTo12HourFormat(startTime)} -{" "}
+                      {convertTo12HourFormat(endTime)}
                     </span>
                   </div>
                 </div>
