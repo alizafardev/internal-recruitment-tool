@@ -8,48 +8,48 @@ const ScheduledInterview = () => {
     (state) => state.scheduling
   );
 
-  // Debug logging
-  console.log("ScheduledInterview component rendered:", {
-    scheduledInterviews,
-    loading,
-    error,
-    isDarkMode,
-  });
-
   if (loading) {
     return (
-      <div className={`mt-6 p-4 rounded-lg border text-center ${
-        isDarkMode 
-          ? "text-orange-300 bg-gray-800 border-orange-500/30" 
-          : "text-orange-600 bg-orange-50 border-orange-200"
-      }`}>
-        <div className="text-lg font-medium">Loading scheduled interviews...</div>
+      <div
+        className={`mt-6 p-4 rounded-lg border text-center ${
+          isDarkMode
+            ? "text-orange-300 bg-gray-800 border-orange-500/30"
+            : "text-orange-600 bg-orange-50 border-orange-200"
+        }`}
+      >
+        <div className="text-lg font-medium">
+          Loading scheduled interviews...
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className={`mt-6 p-4 rounded-lg border text-center ${
-        isDarkMode 
-          ? "text-red-400 bg-gray-800 border-red-500/30" 
-          : "text-red-600 bg-red-50 border-red-200"
-      }`}>
+      <div
+        className={`mt-6 p-4 rounded-lg border text-center ${
+          isDarkMode
+            ? "text-red-400 bg-gray-800 border-red-500/30"
+            : "text-red-600 bg-red-50 border-red-200"
+        }`}
+      >
         <div className="text-lg font-medium">Error: {error}</div>
       </div>
     );
   }
 
   return (
-    <div className={`mt-6 p-4 rounded-lg border ${
-      isDarkMode 
-        ? "bg-gray-700/50 border-gray-600" 
-        : "bg-gray-50/50 border-gray-200"
-    }`}>
+    <div
+      className={`mt-6 p-4 rounded-lg border ${
+        isDarkMode
+          ? "bg-gray-700/50 border-gray-600"
+          : "bg-gray-50/50 border-gray-200"
+      }`}
+    >
       <h3
         className={`text-xl font-bold mb-4 pb-2 border-b ${
-          isDarkMode 
-            ? "text-orange-300 border-orange-500" 
+          isDarkMode
+            ? "text-orange-300 border-orange-500"
             : "text-orange-600 border-orange-400"
         }`}
       >

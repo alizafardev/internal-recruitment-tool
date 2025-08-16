@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  Calendar,
-  momentLocalizer,
-  View,
-  dateFnsLocalizer,
-} from "react-big-calendar";
+import { Calendar, momentLocalizer, View } from "react-big-calendar";
 import moment from "moment";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import { CalendarEvent } from "../../types";
@@ -36,36 +31,30 @@ const InterviewCalendar = ({
     switch (event.eventType) {
       case "interviewer":
         style = {
-          backgroundColor: "#3174ad",
-          borderColor: "#3174ad",
+          backgroundColor: "#3b82f6",
+          borderColor: "#3b82f6",
           color: "white",
-          borderRadius: "4px",
         };
         break;
       case "candidate":
         style = {
-          backgroundColor: "#28a745",
-          borderColor: "#28a745",
+          backgroundColor: "#10b981",
+          borderColor: "#10b981",
           color: "white",
-          borderRadius: "4px",
         };
         break;
       case "overlap":
         style = {
-          backgroundColor: "#dc3545",
-          borderColor: "#dc3545",
+          backgroundColor: "#ef4444",
+          borderColor: "#ef4444",
           color: "white",
-          borderRadius: "4px",
-          fontWeight: "bold",
         };
         break;
       case "scheduled":
         style = {
-          backgroundColor: "#fd7e14",
-          borderColor: "#fd7e14",
+          backgroundColor: "#f59e0b",
+          borderColor: "#f59e0b",
           color: "white",
-          borderRadius: "4px",
-          fontWeight: "bold",
         };
         break;
       default:
@@ -101,7 +90,7 @@ const InterviewCalendar = ({
         max={new Date(0, 0, 0, 18, 0, 0)} // 6:00 PM
         eventPropGetter={eventPropGetter}
         onSelectEvent={(event) => onEventSelect && onEventSelect(event)}
-        onSelectSlot={(slotInfo) => console.log("Selected slot:", slotInfo)}
+        onSelectSlot={() => {}} // Empty handler for slot selection
         style={{
           height: "100%",
           backgroundColor: isDarkMode ? "#1f2937" : "#ffffff",
@@ -111,6 +100,7 @@ const InterviewCalendar = ({
         components={{
           toolbar: (props) => (
             <div className={`rbc-toolbar ${isDarkMode ? "dark" : "light"} p-4`}>
+              {/* Navigation Buttons */}
               <div className="rbc-btn-group mr-6 ml-4">
                 <button
                   type="button"
@@ -140,7 +130,11 @@ const InterviewCalendar = ({
                   Next
                 </button>
               </div>
+
+              {/* Date Label */}
               <div className="rbc-toolbar-label mx-8">{props.label}</div>
+
+              {/* View Selection Buttons */}
               <div className="rbc-btn-group ml-6 mr-4">
                 <button
                   type="button"

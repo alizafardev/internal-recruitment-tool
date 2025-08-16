@@ -1,9 +1,9 @@
 import { useTheme } from "../../contexts/ThemeContext";
+import { Candidate } from "../../types";
 
 interface CandidateSelectorProps {
   onCandidateChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  candidates: any[];
+  candidates: Candidate[];
   selectedCandidateId?: number | null;
   scheduledInterviews?: Array<{ candidate: string }>;
 }

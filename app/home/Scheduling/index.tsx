@@ -1,9 +1,12 @@
 "use client";
 
+// External libraries
 import { View, Views } from "react-big-calendar";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+
+// Internal imports
 import { Interviewer, CalendarEvent } from "../../types";
-import { generateCalendarEvents } from "./utils";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import {
   setCurrentSelectedCandidate,
@@ -12,7 +15,9 @@ import {
 } from "../../store/slices/schedulingSlice";
 import { loadData } from "../../store/slices/databaseSlice";
 import { useTheme } from "../../contexts/ThemeContext";
-import { toast } from "react-toastify";
+import { generateCalendarEvents } from "./utils";
+
+// Component imports
 import CalendarLegend from "./CalendarLegend";
 import CandidateSelector from "./CandidateSelector";
 import CandidateInfo from "./CandidateInfo";
@@ -39,6 +44,15 @@ export default function Scheduling() {
     availableInterviewers: Interviewer[];
   } | null>(null);
 
+  // Helper function to format time consistently without AM/PM issues
+  const formatTime = (date: Date) => {
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    return `${hours.toString().padStart(2, "0")}:${minutes
+      .toString()
+      .padStart(2, "0")}`;
+  };
+
   // Load data on component mount
   useEffect(() => {
     if (!isLoaded) {
@@ -62,6 +76,7 @@ export default function Scheduling() {
       dispatch(setCurrentSelectedInterviewer(interviewer));
     }
   };
+
   const handleConfirmInterview = () => {
     if (
       currentSelectedCandidate &&
@@ -79,15 +94,6 @@ export default function Scheduling() {
         );
         return;
       }
-
-      // Helper function to format time consistently without AM/PM issues
-      const formatTime = (date: Date) => {
-        const hours = date.getHours();
-        const minutes = date.getMinutes();
-        return `${hours.toString().padStart(2, "0")}:${minutes
-          .toString()
-          .padStart(2, "0")}`;
-      };
 
       // Create new interview details
       const newInterview = {
