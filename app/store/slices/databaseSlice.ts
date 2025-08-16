@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { Candidate, Interviewer } from '../../types';
-import { getPopulatedData } from '../services/dataService';
+import { getPopulatedData } from '../services';
 
 export interface ScheduledInterview {
   id: string;
