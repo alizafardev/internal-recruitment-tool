@@ -115,21 +115,21 @@ const InterviewCalendar = ({
                 <button
                   type="button"
                   onClick={() => props.onNavigate("PREV")}
-                  className={`rbc-btn ${isDarkMode ? "dark" : "light"}`}
+                  className={`rbc-btn cursor-pointer ${isDarkMode ? "dark" : "light"}`}
                 >
                   Back
                 </button>
                 <button
                   type="button"
                   onClick={() => props.onNavigate("TODAY")}
-                  className={`rbc-btn ${isDarkMode ? "dark" : "light"}`}
+                  className={`rbc-btn cursor-pointer ${isDarkMode ? "dark" : "light"}`}
                 >
                   Today
                 </button>
                 <button
                   type="button"
                   onClick={() => props.onNavigate("NEXT")}
-                  className={`rbc-btn ${isDarkMode ? "dark" : "light"}`}
+                  className={`rbc-btn cursor-pointer ${isDarkMode ? "dark" : "light"}`}
                 >
                   Next
                 </button>

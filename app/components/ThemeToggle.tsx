@@ -1,36 +1,66 @@
 "use client";
 
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from "../contexts/ThemeContext";
 
 interface ThemeToggleProps {
   className?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
 }
 
-export const ThemeToggle: React.FC<ThemeToggleProps> = ({ 
-  className = '', 
-  size = 'md' 
+export const ThemeToggle: React.FC<ThemeToggleProps> = ({
+  className = "",
+  size = "md",
 }) => {
   const { isDarkMode, toggleTheme } = useTheme();
 
   const sizeClasses = {
-    sm: 'p-2 text-sm',
-    md: 'p-3 text-base',
-    lg: 'p-4 text-lg'
+    sm: "w-8 h-8",
+    md: "w-10 h-10",
+    lg: "w-12 h-12",
   };
 
   return (
     <button
       onClick={toggleTheme}
-      className={`rounded-full transition-all duration-300 ${sizeClasses[size]} ${className} ${
+      className={`theme-toggle ${
+        sizeClasses[size]
+      } ${className} p-2 rounded-full transition-all duration-300 cursor-pointer ${
         isDarkMode
-          ? "bg-yellow-400 hover:bg-yellow-300 text-gray-900 shadow-lg hover:shadow-xl"
-          : "bg-gray-800 hover:bg-gray-700 text-white shadow-lg hover:shadow-xl"
+          ? "bg-yellow-100 hover:bg-yellow-200 dark:bg-yellow-900/20 dark:hover:bg-yellow-900/30 text-yellow-600"
+          : "bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-600"
       }`}
-      aria-label="Toggle theme"
+      aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
       title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {isDarkMode ? "☀️" : "🌙"}
+      {isDarkMode ? (
+        <svg
+          className="w-full h-full"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+          />
+        </svg>
+      ) : (
+        <svg
+          className="w-full h-full"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          />
+        </svg>
+      )}
     </button>
   );
 };
